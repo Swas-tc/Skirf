@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A modern, high-fidelity blogging application with dynamic writing, reading, comments, and sharing features.">
+    <title>Skirf | Premium Editorial Blogging</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="app-header">
+        <a href="#" class="header-logo" id="header-logo">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-primary)">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+            </svg>
+            Skirf<span>.</span>
+        </a>
+
+        <div class="search-wrapper">
+            <input type="text" class="search-input" id="search-input" placeholder="Search posts, tags, authors...">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+            </svg>
+        </div>
+
+        <div class="header-actions">
+            <!-- Theme Toggle -->
+            <button class="btn-icon" id="theme-toggle" title="Toggle theme">
+                <!-- Moon icon (shows in light mode) -->
+                <svg class="theme-icon-dark" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+                </svg>
+                <!-- Sun icon (shows in dark mode) -->
+                <svg class="theme-icon-light" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.41 1.41"></path>
+                    <path d="m17.66 17.66 1.41 1.41"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.34 17.66-1.41 1.41"></path>
+                    <path d="m19.07 4.93-1.41 1.41"></path>
+                </svg>
+            </button>
+            <button class="btn btn-primary" id="btn-create-post">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M5 12h14"></path>
+                    <path d="M12 5v14"></path>
+                </svg>
+                Write Article
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="app-container">
+        
+        <!-- Left Sidebar - Category Filtering -->
+        <aside class="sidebar-left">
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect width="7" height="9" x="3" y="3" rx="1"></rect>
+                        <rect width="7" height="5" x="14" y="3" rx="1"></rect>
+                        <rect width="7" height="9" x="14" y="12" rx="1"></rect>
+                        <rect width="7" height="5" x="3" y="16" rx="1"></rect>
+                    </svg>
+                    Categories
+                </h3>
+                <ul class="category-list" id="category-list">
+                    <!-- Dynamic categories injected by app.js -->
+                </ul>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"></path>
+                    </svg>
+                    Bookmarks
+                </h3>
+                <div id="bookmarks-list" style="font-size: 13px; color: var(--text-secondary);">
+                    <!-- Dynamic bookmarks injected by app.js -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Central Feed Area -->
+        <main class="feed-main">
+            <div class="feed-header">
+                <h2 class="feed-title" id="feed-title">All Stories</h2>
+                
+                <div class="sort-select-wrapper">
+                    <select class="sort-select" id="sort-select">
+                        <option value="latest">Latest Stories</option>
+                        <option value="popular">Most Liked</option>
+                        <option value="views">Most Viewed</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Blog Post Cards Grid -->
+            <div class="posts-grid" id="posts-grid">
+                <!-- Dynamic cards injected by app.js -->
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Popular posts and updates -->
+        <aside class="sidebar-right">
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                    Trending Stories
+                </h3>
+                <div id="trending-list">
+                    <!-- Dynamic trending stories injected by app.js -->
+                </div>
+            </div>
+
+            <div class="sidebar-widget">
+                <h3 class="widget-title">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 17a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9.5C2 7 4 5 7 5h10c3 0 5 2 5 4.5V17z"></path>
+                        <path d="M12 13V9"></path>
+                        <path d="m8 9 4 4 4-4"></path>
+                    </svg>
+                    Weekly Digest
+                </h3>
+                <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 16px;">
+                    Get premium editorials delivered directly to your inbox. No spam, guaranteed.
+                </p>
+                <form id="newsletter-form" onsubmit="event.preventDefault(); alert('Thank you for subscribing!'); this.reset();" style="display: flex; flex-direction: column; gap: 10px;">
+                    <input type="email" class="form-control" placeholder="Enter your email..." required style="padding: 10px 12px; font-size: 13px;">
+                    <button class="btn btn-primary" type="submit" style="width: 100%; padding: 10px;">Subscribe</button>
+                </form>
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Modals Layer -->
+
+    <!-- CREATE POST MODAL -->
+    <div class="modal-overlay" id="create-post-overlay">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 class="modal-title">Draft New Article</h3>
+                <button class="close-btn" id="close-create-modal">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="create-post-form">
+                <div class="form-group">
+                    <label class="form-label" for="post-title">Article Title</label>
+                    <input type="text" id="post-title" class="form-control" placeholder="Choose a highly compelling title..." required>
+                </div>
+                
+                <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                    <div>
+                        <label class="form-label" for="post-category">Category</label>
+                        <select id="post-category" class="form-control">
+                            <option value="Technology">Technology</option>
+                            <option value="Design">Design</option>
+                            <option value="Lifestyle">Lifestyle</option>
+                            <option value="Engineering">Engineering</option>
+                            <option value="General">General</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="form-label" for="post-readtime">Est. Read Time (min)</label>
+                        <input type="number" id="post-readtime" class="form-control" min="1" max="60" value="5" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="post-cover">Cover Image URL</label>
+                    <input type="url" id="post-cover" class="form-control" placeholder="https://images.unsplash.com/photo-..." required>
+                    <span style="font-size: 11px; color: var(--text-muted); margin-top: 4px; display: block;">
+                        Tip: Provide any Unsplash image URL or image address.
+                    </span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Article Tags (Press Enter)</label>
+                    <div class="tags-input-container" id="tags-input-wrapper">
+                        <input type="text" class="tags-input-field" id="tags-input-field" placeholder="Add tag...">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="post-content">Body Content</label>
+                    <textarea id="post-content" class="form-control" placeholder="Write your storytelling masterpiece here..." required></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" id="btn-cancel-create">Discard</button>
+                    <button type="submit" class="btn btn-primary">Publish Story</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- POST DETAIL MODAL (FULL PAGE OVERLAY) -->
+    <div class="modal-overlay" id="detail-overlay">
+        <div class="modal-card detail-modal-card">
+            <div class="detail-banner">
+                <img id="detail-banner-img" src="" alt="Post banner">
+                <div class="detail-banner-overlay">
+                    <button class="detail-banner-close" id="close-detail-modal">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M18 6 6 18"></path>
+                            <path d="m6 6 12 12"></path>
+                        </svg>
+                    </button>
+                    <div>
+                        <span class="detail-category-badge" id="detail-category">Category</span>
+                        <h1 class="detail-banner-title" id="detail-title">Dynamic Title</h1>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-content-container">
+                <div class="detail-meta">
+                    <div class="detail-author-card">
+                        <img class="detail-author-avatar" id="detail-avatar" src="" alt="Author">
+                        <div>
+                            <div class="detail-author-name" id="detail-author">Author Name</div>
+                            <div class="detail-date" id="detail-date-read">Published Date &bull; 5 min read</div>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-interactions">
+                        <button class="action-btn" id="detail-like-btn">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path>
+                            </svg>
+                            <span id="detail-like-count">0</span> Likes
+                        </button>
+                        <button class="btn btn-secondary" id="detail-share-btn" style="padding: 6px 12px; border-radius: var(--border-radius-sm); font-size: 13px;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="18" cy="5" r="3"></circle>
+                                <circle cx="6" cy="12" r="3"></circle>
+                                <circle cx="18" cy="19" r="3"></circle>
+                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                            </svg>
+                            Share
+                        </button>
+                    </div>
+                </div>
+
+                <article class="detail-body" id="detail-body-text">
+                    <!-- Dynamic rich content text paragraphs injected by app.js -->
+                </article>
+
+                <div class="detail-tags" id="detail-tags-wrapper">
+                    <!-- Dynamic tag chips -->
+                </div>
+
+                <!-- Comment Section -->
+                <section class="comments-section">
+                    <h3 class="section-subtitle">Discussion (<span id="detail-comment-count">0</span>)</h3>
+                    
+                    <!-- Comment input container -->
+                    <div class="comment-input-area">
+                        <img class="comment-avatar" src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&auto=format&fit=crop&q=80" alt="Current User">
+                        <form class="comment-form" id="comment-form">
+                            <div class="comment-inputs-row">
+                                <input type="text" id="comment-author" class="form-control" placeholder="Your Name" required style="padding: 8px 12px; font-size: 13px;">
+                            </div>
+                            <textarea id="comment-text" class="comment-textarea" placeholder="Add to the discussion gracefully..." required style="font-size: 13px;"></textarea>
+                            <button type="submit" class="btn btn-primary" style="align-self: flex-end; padding: 8px 16px; font-size: 13px;">Post Comment</button>
+                        </form>
+                    </div>
+
+                    <!-- Comment list feed -->
+                    <div class="comments-list" id="comments-list">
+                        <!-- Dynamic comments injected by app.js -->
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- SHARE MODAL -->
+    <div class="modal-overlay" id="share-overlay">
+        <div class="modal-card" style="max-width: 420px; padding: 24px;">
+            <div class="modal-header" style="margin-bottom: 16px;">
+                <h3 class="modal-title" style="font-size: 18px;">Share Story</h3>
+                <button class="close-btn" id="close-share-modal">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 6 6 18"></path>
+                        <path d="m6 6 12 12"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="share-grid">
+                <div class="share-option" id="share-twitter">
+                    <button class="share-icon-btn">🐦</button>
+                    <span class="share-label">Twitter</span>
+                </div>
+                <div class="share-option" id="share-linkedin">
+                    <button class="share-icon-btn">💼</button>
+                    <span class="share-label">LinkedIn</span>
+                </div>
+                <div class="share-option" id="share-facebook">
+                    <button class="share-icon-btn">👥</button>
+                    <span class="share-label">Facebook</span>
+                </div>
+                <div class="share-option" id="share-email">
+                    <button class="share-icon-btn">✉️</button>
+                    <span class="share-label">Email</span>
+                </div>
+            </div>
+
+            <div class="share-link-copy">
+                <span class="share-link-input" id="share-link-url">https://skirf.blog/posts/1</span>
+                <button class="btn btn-primary" id="share-copy-btn" style="padding: 6px 12px; font-size: 12px; border-radius: var(--border-radius-sm);">Copy</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast Wrapper -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
